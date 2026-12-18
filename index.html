@@ -125,6 +125,49 @@ ul.highlights,ul.check-list{list-style:none;padding-left:0}
 .group-title{font-size:1.3em;font-weight:700;color:#C41E24;margin:30px 0 10px;padding-bottom:8px;border-bottom:3px solid #C41E24}
 </style>
 <link rel="stylesheet" href="theme.css?v=desktop-grid-20260812">
+<style id="jia-ui-v1">
+/* JIA UI/UX Design System • 1.0.0 • theme-preserving baseline + opt-in components */
+:root {
+  --jia-motion-fast: 120ms;
+  --jia-press-scale: .985;
+  --jia-focus-width: 2px;
+  --jia-focus-offset: 3px;
+  --jia-surface: Canvas;
+  --jia-text: CanvasText;
+  --jia-border: currentColor;
+}
+/* Zero-specificity baseline: existing design styles take precedence. */
+:where(button, a[href], input, select, textarea, summary, [role="button"], [role="switch"], [tabindex]):where(:focus-visible) {
+  outline: var(--jia-focus-width) solid currentColor;
+  outline-offset: var(--jia-focus-offset);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(button:not(:disabled):not([aria-disabled="true"]):not([data-jia-no-press]), [role="button"]:not([aria-disabled="true"]):not([data-jia-no-press])):where(:active) {
+    scale: var(--jia-press-scale);
+  }
+}
+:where([data-jia-press]):not([aria-disabled="true"]):not(:disabled) { transition: scale var(--jia-motion-fast) ease; }
+:where([data-jia-busy="true"]) { cursor: progress; }
+:where([data-jia-spinner]) { display:inline-block; width:1em;height:1em;border:.15em solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:jia-spin .8s linear infinite;vertical-align:middle; }
+@keyframes jia-spin { to { transform:rotate(360deg); } }
+:where([data-jia-skeleton]) { border-radius:inherit; background:currentColor; opacity:.12; animation:jia-pulse 1.4s ease-in-out infinite alternate; }
+@keyframes jia-pulse { to { opacity:.22; } }
+:where([data-jia-bump]) { animation:jia-bump .25s ease-out; }
+@keyframes jia-bump { 50% { scale:1.12; } }
+:where([data-jia-sticky]) { position:sticky;bottom:0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--jia-surface); }
+:where([data-jia-stepper]) { display:inline-flex;align-items:center;gap:.5rem; }
+:where([data-jia-stepper] button,[data-jia-switch]) { min-inline-size:44px;min-block-size:44px; }
+:where([data-jia-field-error]) { display:block;font-size:.875em; }
+:where([data-jia-progress]) { width:100%;accent-color:currentColor; }
+:where([data-jia-toast]) { padding:.75rem 1rem;background:var(--jia-surface);color:var(--jia-text);border:1px solid var(--jia-border);border-radius:inherit; }
+:where([data-jia-comparison]) { overflow-x:auto; }
+:where([data-jia-view]) { max-inline-size:min(36rem,95vw);max-block-size:85vh;overflow:auto;background:var(--jia-surface);color:var(--jia-text); }
+:where([data-jia-sr]) { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  :where([data-jia-press],[data-jia-spinner],[data-jia-skeleton],[data-jia-bump]) { animation:none!important; transition:none!important; scale:none!important; }
+}
+
+</style>
 </head>
 <body class="home-page">
 <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหา</a>
